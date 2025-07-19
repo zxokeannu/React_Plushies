@@ -39,13 +39,16 @@ header {
 }
 
 
+
 .search-block {
+  height: 60px;
   border: 1px solid #818879;
   border-radius: 8px;
   padding: 0 8px;
 
   input {
-    border: 0;
+    border: 1px solid #818879;
+    border-radius: 3px;
     padding: 8px;
     font-size: 16px;
   }
@@ -74,8 +77,8 @@ header {
     margin: 0;
   }
 
-  .items{
-    overflow:auto;
+  .items {
+    overflow: auto;
   }
 }
 
@@ -103,6 +106,10 @@ header {
     height: 100%;
     object-fit: cover;
   }
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .cart-item {
@@ -133,15 +140,16 @@ header {
 
 .CardTotalBlock {
   margin-top: auto;
-  ul{
-      padding: 0;
+
+  ul {
+    padding: 0;
   }
 
   li {
     display: flex;
     align-items: flex-end;
     margin-bottom: 20px;
-    
+
 
     div {
       flex: 1;
@@ -153,47 +161,73 @@ header {
     }
   }
 
-  .GreenButton{
+  .GreenButton {
     position: relative;
 
-    &:hover{
-      img{
+    &:hover {
+      img {
         transform: translateX(5px);
       }
     }
 
-    img{
+    img {
       position: absolute;
       right: 30px;
-      top:20px;
+      top: 20px;
       transition: transform 0.2s ease-in-out;
     }
   }
 
 }
 
-.GreenButton{
-    color: white ;
-    width: 100%;
-    height: 55px;
-    justify-content: center;
-    background: #b3c79c;
-    border:  1px solid #0f0f0f;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: background 0.2s ease-in-out;
+.GreenButton {
+  position: relative;
+  color: white;
+  width: 100%;
+  height: 55px;
+  justify-content: center;
+  background: #b3c79c;
+  border: 1px solid #0f0f0f;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
 
-    &:hover{
-      background: #7c886fce;
+  &:hover {
+    background: #7c886fce;
+
+    img {
+      transform: translateX(5px);
     }
-    
   }
-.main-item{
+
+  img {
+    position: absolute;
+    right: 30px;
+    top: 20px;
+    transition: transform 0.2s ease-in-out;
+  }
+
+}
+
+.main-item {
   flex: 1;
   overflow: auto;
   margin-bottom: 20px;
 }
 
-.cu-p{
+.cu-p {
   cursor: pointer;
+}
+
+.headerRight a{
+  text-decoration: none;
+
+  color: #5C5C5C; 
+
+  transition: color 0.2s ease-in-out;
+
+  &:hover {
+    color: #333; // Делаем текст темнее при наведении
+  }
+
 }

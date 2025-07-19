@@ -1,0 +1,57 @@
+
+.random-button-container {
+
+  position: relative; 
+  
+
+  width: 100%;
+  min-height: 60vh; 
+  
+  border-radius: 20px;
+  margin-top: 40px;
+}
+
+.random-button {
+
+  position: absolute;
+  
+  transition: top 0.3s ease-in-out, left 0.3s ease-in-out;
+  
+  padding: 12px 24px;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  background-color: #9DD558; 
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  
+  &:hover {
+    background-color: lighten(#9DD558, 5%);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.corner-button {
+  position: absolute;
+  opacity: 20%;
+  bottom: 3px;
+  right: 3px;
+  
+  // 3. Внешний вид
+  padding: 10px 15px;
+  background-color: #f0f0f0;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    opacity: 30%;
+    background-color: #e0e0e0;
+  }
+}
