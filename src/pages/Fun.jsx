@@ -5,9 +5,9 @@ import React, { useState } from 'react';
 
 function Fun() {
   const buttonTexts = [
-    'Что же такое любовь?',
-    'вспомнить - не так просто',
-    'уходи, все равно здесь делать нечего',
+    'сможешь поймать?',
+    'лучше закажи что-нибудь!',
+    'пора пора!',
     'бессмысленно',
     'и тебе это нравиться?',
     'это - реквием'
@@ -40,7 +40,7 @@ function Fun() {
     <div className="container p-5">
 
       <div className="d-flex align-items-center justify-content-between mb-5">
-        <h1>Ты нашел это место?</h1>
+        <h1>Ты нашел это место? повеселись!</h1>
       </div>
 
       <div className={styles['random-button-container']}>

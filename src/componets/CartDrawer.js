@@ -37,7 +37,7 @@ function CartDrawer({ onClose, onRemove, items = [] }) {
                                         <p className="mb-2">
                                             {obj.title}
                                         </p>
-                                        <b> и еще {obj.count}...</b>
+                                        <b> {obj.count} руб.</b>
                                     </div>
                                     <img onClick={() => onRemove(obj.id)} className="remove-btn ms-auto" src="/img/btn-rem.svg" alt="remove" />
                                 </div>
@@ -50,12 +50,12 @@ function CartDrawer({ onClose, onRemove, items = [] }) {
                             <li>
                                 <span>Итого:</span>
                                 <div></div>
-                                <b> {totalPrice} восп.</b>
+                                <b> {totalPrice} руб.</b>
                             </li>
                             <li>
-                                <span>ты забыл</span>
+                                <span>Скидка</span>
                                 <div></div>
-                                <b> {roundedTax} восп. </b>
+                                <b> {roundedTax} Руб. </b>
                             </li>
                         </ul>
                         <button onClick={onClickOrder} className="GreenButton"> Оформить заказ
@@ -65,9 +65,9 @@ function CartDrawer({ onClose, onRemove, items = [] }) {
                 </>
                 ) : (
                     <Information
-                        title={isOrderComplete ? "Ты обязательно все это вспомнишь" : "Тут правда ничего нет?"}
-                        description={isOrderComplete ? "Главное чтобы твоя память снова тебя не подвела" : "В доме полно специй, а еды нет.."}
-                        buttonText={isOrderComplete ? "Возвращайся" : "Может, что то вспомнишь?"} />
+                        title={isOrderComplete ? "Спасибо за покупку!" : "Тут правда ничего нет?"}
+                        description={isOrderComplete ? "Пускай плюши будут греть вас" : "Вы ничего не взяли..."}
+                        buttonText={isOrderComplete ? "На главную" : "На главную"} />
                 )}
             </div>
         </div>);

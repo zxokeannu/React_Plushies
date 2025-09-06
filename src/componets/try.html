@@ -1,0 +1,156 @@
+<div class="offcanvas offcanvas-end p-0 overflow-scroll" id="report_modal" data-id="${id}">
+    <div class="offcanvas-header pb-0 pt-4 px-4">
+        <div></div>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <form id="report_form" onsubmit="setDocuments();return false">
+        <div class="offcanvas-body d-flex flex-column gap-4 pt-20 px-0 pb-0 h-100">
+
+            <div class="d-flex justify-content-between px-4">
+                <h3 class="offcanvas-title fs-20 fw-600 p-0">Полный отчет по работе</h3>
+
+                <div class="d-flex gap-3 buttons">
+                    <a onclick="openCheck(${id})" class="btn btn-grey no-print fs-14 print-hide">
+                        <span class="pe-2"> Скачать </span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 14H12M8 2L8 11.3333M8 11.3333L11.3333 8M8 11.3333L4.66667 8" stroke="#78C2C9"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                    <a class="btn btn-secondary fs-14 border-radius-8 fw-500 br-none print-hide"
+                        onclick="printReport('report_modal')">
+                        <span class="pe-2">Распечатать</span>
+                        <svg width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M15.5 14.375H16.4375C16.8515 14.3738 17.2482 14.2087 17.541 13.916C17.8337 13.6232 17.9988 13.2265 18 12.8125V6.5625C17.9988 6.14848 17.8337 5.75177 17.541 5.45901C17.2482 5.16625 16.8515 5.00124 16.4375 5H4.5625C4.14848 5.00124 3.75177 5.16625 3.45901 5.45901C3.16625 5.75177 3.00124 6.14848 3 6.5625V12.8125C3.00124 13.2265 3.16625 13.6232 3.45901 13.916C3.75177 14.2087 4.14848 14.3738 4.5625 14.375H5.5"
+                                stroke="#00A2B0" stroke-width="1.5" stroke-linejoin="round" />
+                            <path
+                                d="M14.55 9.375H6.45C5.92533 9.375 5.5 9.80033 5.5 10.325V16.55C5.5 17.0747 5.92533 17.5 6.45 17.5H14.55C15.0747 17.5 15.5 17.0747 15.5 16.55V10.325C15.5 9.80033 15.0747 9.375 14.55 9.375Z"
+                                stroke="#00A2B0" stroke-width="1.5" stroke-linejoin="round" />
+                            <path
+                                d="M15.5 5V4.0625C15.4988 3.64848 15.3337 3.25177 15.041 2.95901C14.7482 2.66625 14.3515 2.50124 13.9375 2.5H7.0625C6.64848 2.50124 6.25177 2.66625 5.95901 2.95901C5.66625 3.25177 5.50124 3.64848 5.5 4.0625V5"
+                                stroke="#00A2B0" stroke-width="1.5" stroke-linejoin="round" />
+                            <path
+                                d="M15.8125 8.125C16.3303 8.125 16.75 7.70527 16.75 7.1875C16.75 6.66973 16.3303 6.25 15.8125 6.25C15.2947 6.25 14.875 6.66973 14.875 7.1875C14.875 7.70527 15.2947 8.125 15.8125 8.125Z"
+                                fill="#00A2B0" />
+                        </svg>
+
+                    </a>
+                    <a onclick="openCheck(${id})" class="btn btn-grey no-print fs-14 print-hide">
+                        Справка ВКР
+                    </a>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="px-4 offcanvas-content">
+                <div class="print-content report-modal-content">
+                    <div class="col-sm-8">
+                        <p class="fs-16 lh-19 fw-500 text-grey" style="line-height: 30px;">Результаты проверки по базам
+                            данных ВКР СМАРТ:</p>
+
+                        <div class="d-flex flex-column gap-3 text-grey">
+                            <ul class="text-grey fs-14 mb-0">
+                                <li>
+                                    Предложений после анализа документа:
+                                    <strong class="ng-binding">@{{if report_proposals}} ${report_proposals} @{{else}} Не
+                                        указано @{{/if}}</strong>
+                                </li>
+                                <li>
+                                    Символов после анализа документа:
+                                    <strong class="ng-binding">@{{if report_characters}} ${report_characters} @{{else}}
+                                        Не указано @{{/if}}</strong>
+                                </li>
+                                <li>
+                                    Оригинальность текста документа:
+                                    <strong id="borrowings_percent" class="ng-binding">@{{if report_characters}}
+                                        ${unique_percent}% @{{else}} 0% (Это может быть из-за нераспознанного документа.
+                                        Конвертируйте документ в другой разрешенный формат и перезагрузите его)
+                                        @{{/if}}</strong>
+                                </li>
+                                <li>
+                                    Код справки: <strong id="check_code"
+                                        class="ng-binding">${user_type}-${id}-${check_code}</strong>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered mt-4">
+                        <thead>
+                            <tr class="" style="border-width: 2px 0 0 0; border-style: solid; border-color: #D9F1F3;">
+                                <th class="bg-light-30 fw-600 fs-14 lh-16 align-middle px-10 py-14"
+                                    style="border-left: 0; border-style: solid; border-color: #D9F1F3;">
+                                    Источник
+                                </th>
+                                <th class="bg-light-30 fw-600 fs-14 lh-16 align-middle px-10 py-14"
+                                    style="border-style: solid; border-color: #D9F1F3;">
+                                    Ссылка на источник
+                                </th>
+                                <th class="bg-light-30 fw-600 fs-14 lh-16 align-middle px-10 py-14"
+                                    style="border-style: solid; border-color: #D9F1F3;">
+                                    Коллекция/модуль поиска
+                                </th>
+                                <th class="bg-light-30 fw-600 fs-14 lh-16 align-middle px-10 py-14"
+                                    style="border-style: solid; border-color: #D9F1F3;">
+                                    Доля корректных заимствований
+                                </th>
+                                <th class="bg-light-30 fw-600 fs-14 lh-16 align-middle px-10 py-14"
+                                    style="border-style: solid; border-color: #D9F1F3;">
+                                    Доля некорректных заимствований
+                                </th>
+                                <th class="bg-light-30 fw-600 fs-14 lh-16 align-middle px-10 py-14"
+                                    style="border-right: 0; border-style: solid; border-color: #D9F1F3;">
+                                    Учитывать источники
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="report_assets_list"
+                            style="border-bottom: 2px; border-style: solid; border-color: #D9F1F3;">
+                            <tr>
+                                <td colspan="5" class="p-10 fs-14 lh-16 fw-400 text-center"
+                                    style="border-left: 0; border-right: 0; border-style: solid; border-color: #D9F1F3;">
+                                    Данные отсутствуют
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    @unlessrole('user|inspector')
+                    @{{if checkPermission(user_id)}}
+                    <div class="mt-4 d-flex gap-2 align-items-center" id="double_check">
+                        {{-- <span class="text-grey d-flex gap-2 align-items-center fw-500 fs-16"
+                            style="line-height: 30px;">--}}
+                            {{-- Не проверять на заимствования первые--}}
+                            {{-- <input--}} {{-- id="not-check-input" type="number" --}} {{--
+                                class="text-center text-black" --}} {{--
+                                style="width: 36px; border-bottom: 1px solid #00000080; height: 16px" --}} {{-->--}}
+                                {{-- страниц(ы)--}}
+                                {{-- </span>--}}
+                        <input type='hidden' name='work_id' value='${id}'>
+                        <input type='hidden' name='report_id' value='${report_id}'>
+                        <button type="submit"
+                            class="border-green-1 bg-white border-radius-8 px-20 py-2 h-100 fs-14 fw-500 lh-16 ms-auto">
+                            Перепроверить
+                        </button>
+                    </div>
+                    @{{/if}}
+                    @endunlessrole
+
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="offcanvas-footer px-4 pb-4">
+                <div class="d-flex justify-content-end gap-3">
+                    <button type="button" class="btn btn-secondary fs-14 border-radius-8 fw-500 br-none print-hide"
+                        data-bs-dismiss="offcanvas" style="padding: 8px 32px;">
+                        Закрыть
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

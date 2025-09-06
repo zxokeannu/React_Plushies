@@ -20,8 +20,8 @@ function App() {
 
   React.useEffect(() => {
     async function fetchData() {
-      const cartResponse = await axios.get('https://686f927c91e85fac42a19d13.mockapi.io/cart');
-      const itemsResponse = await axios.get('https://686f927c91e85fac42a19d13.mockapi.io/items');
+      const cartResponse = await axios.get('https://68bc13770f2491613ede05bf.mockapi.io/cart');
+      const itemsResponse = await axios.get('https://68bc13770f2491613ede05bf.mockapi.io/items');
 
       setItems(itemsResponse.data)
       setCardItems(cartResponse.data)
@@ -38,7 +38,7 @@ function App() {
         onRemoveItem(Number(item.id))
       }
       else {
-        const { data } = await axios.post('https://686f927c91e85fac42a19d13.mockapi.io/cart', item)
+        const { data } = await axios.post('https://68bc13770f2491613ede05bf.mockapi.io/cart', item)
         setCardItems((prev) => [...prev, data]);
       }
     }
@@ -59,7 +59,7 @@ function App() {
 
 
   const onRemoveItem = (id) => {
-    axios.delete(`https://686f927c91e85fac42a19d13.mockapi.io/cart/${id}`);
+    axios.delete(`https://68bc13770f2491613ede05bf.mockapi.io/cart/${id}`);
     setCardItems((prev) => prev.filter(item => Number(item.id) !== Number(id)));
   }
 

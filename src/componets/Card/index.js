@@ -40,8 +40,8 @@ function Card({ id, title, imageURL, count, onFavorite, isFavorite = false, OnCl
                         <h5 className="pt-2" > {title} </h5>
                         <div className="d-flex justify-content-between align-items-center mt-auto">
                             <div>
-                                <p> Историй: </p>
-                                <b> {count}</b>
+                                <p> Цена: </p>
+                                <b> {count} руб</b>
                             </div>
                             <img
                                 className={styles.plus}
